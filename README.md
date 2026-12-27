@@ -54,7 +54,7 @@ winget install --id Gyan.FFmpeg -e
 ```powershell
 # 2. Clone and run
 cd $HOME\Documents
-git clone <REPO_URL> ReelDistill
+git clone <https://github.com/kasismo/ReelDistill-hackathon-forgehacks> ReelDistill
 cd $HOME\Documents\ReelDistill
 mvn spring-boot:run
 ```
@@ -66,7 +66,7 @@ brew install git openjdk@17 maven ffmpeg
 
 # 2. Clone and run
 cd "$HOME/Documents"
-git clone <REPO_URL> ReelDistill
+git clone <https://github.com/kasismo/ReelDistill-hackathon-forgehacks> ReelDistill
 cd "$HOME/Documents/ReelDistill"
 mvn spring-boot:run
 ```
@@ -79,7 +79,7 @@ sudo apt install -y git openjdk-17-jdk maven ffmpeg
 
 # 2. Clone and run
 cd "$HOME"
-git clone <REPO_URL> ReelDistill
+git clone <https://github.com/kasismo/ReelDistill-hackathon-forgehacks> ReelDistill
 cd "$HOME/ReelDistill"
 mvn spring-boot:run
 ```
