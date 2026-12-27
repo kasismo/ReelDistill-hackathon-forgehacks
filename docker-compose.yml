@@ -1,0 +1,33 @@
+services:
+  phonon-tts:
+    image: ghcr.io/gradium-ai/ptts-openai-server:0.10.2
+    container_name: reeldistill-phonon-tts
+    ports:
+      - "127.0.0.1:${PHONON_PORT:-8880}:8880"
+    environment:
+      - PTTS_LANG=en
+      - PTTS_QUANT=q8
+      - PTTS_GAIN_DB=${PTTS_GAIN_DB:-3}
+      - PTTS_MAX_CONCURRENT_REQUESTS=1
+    volumes:
+      - phonon-hf-cache:/home/phonon/.cache/huggingface
+    restart: unless-stopped
+
+  reeldistill:
+    build: .
+    container_name: reeldistill
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - PORT=8080
+      - REELDISTILL_DATA_DIR=/data
+      - PHONON_BASE_URL=http://phonon-tts:8880
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - REELDISTILL_ALLOW_SERVER_KEY=${REELDISTILL_ALLOW_SERVER_KEY:-false}
+    volumes:
+      - reeldistill-data:/data
+    restart: unless-stopped
+
+volumes:
+  reeldistill-data:
+  phonon-hf-cache:

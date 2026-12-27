@@ -1,0 +1,24 @@
+# Do NOT exclude .mvn/ (required by mvnw!)
+.git/
+target/
+node_modules/
+.env
+.env.local
+kce-frames-*/
+temp/
+tmp/
+exports/
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# Phonon upstream source, weights & temp audio
+xn-ptts-main/
+xn-ptts-main.zip
+*.safetensors
+*.gguf
+*.wav
+*.pcm
+.cache/
+huggingface/

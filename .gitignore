@@ -1,0 +1,42 @@
+# Secrets & local overrides
+.env
+.env.local
+
+# Maven / build outputs (keep .mvn/ wrapper!)
+target/
+*.log
+
+# Optional frontend node artifacts
+node_modules/
+
+# Temporary media & FFmpeg frames
+kce-frames-*/
+temp/
+tmp/
+*.jpg
+*.mp4
+*.mp3
+*.m4a
+
+# User Meta exports & generated reports
+exports/
+saved_posts*.json
+saved_posts*.html
+instagram-*.zip
+knowledge_master_book*.md
+
+# Phonon upstream repo, downloaded weights & temp audio
+xn-ptts-main/
+xn-ptts-main.zip
+*.safetensors
+*.gguf
+*.wav
+*.pcm
+.cache/
+huggingface/
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
